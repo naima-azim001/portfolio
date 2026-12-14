@@ -104,6 +104,7 @@ const skills = [
   { id: 18, name: 'PgAdmin', category: 'Databases', proficiency: 88 },
   { id: 19, name: 'PostgreSQL', category: 'Databases', proficiency: 55 },
   { id: 20, name: 'Flask', category: 'Backend', proficiency: 80 },
+  { id: 21, name: 'Django', category: 'Backend', proficiency: 50 },
   { id: 21, name: 'Google Colab', category: 'Tools', proficiency: 85 },
   { id: 22, name: 'Figma', category: 'Tools', proficiency: 70 },
   { id: 23, name: 'Unity', category: 'Tools', proficiency: 65 },

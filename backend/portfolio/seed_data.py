@@ -66,6 +66,7 @@ def seed_skills():
         {'name': 'PgAdmin', 'category': 'Databases', 'proficiency': 88},
         {'name': 'PostgreSQL', 'category': 'Databases', 'proficiency': 55},
         {'name': 'Flask', 'category': 'Backend', 'proficiency': 80},
+        {'name': 'Django', 'category': 'Backend', 'proficiency': 50},
         {'name': 'Google Colab', 'category': 'Tools', 'proficiency': 85},
         {'name': 'Figma', 'category': 'Tools', 'proficiency': 70},
         {'name': 'Unity', 'category': 'Tools', 'proficiency': 65},
