@@ -1,8 +1,27 @@
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
-import { ArrowLeft, Github, ExternalLink, Star, Calendar, ArrowRight } from 'lucide-react'
+import { ArrowLeft, Github, ExternalLink, Star, Calendar, ArrowRight, LayoutDashboard, AlertTriangle, Lightbulb } from 'lucide-react'
 import { getProjectBySlug, getProjects } from '../api.js'
+import { projectNotes } from '../projectNotes.js'
 import Gallery from './Gallery.jsx'
+
+function NoteList({ icon: Icon, heading, items }) {
+  return (
+    <div className="mt-8">
+      <h2 className="flex items-center gap-2 text-xl font-semibold text-white mb-4">
+        <Icon size={20} className="text-amber-400" /> {heading}
+      </h2>
+      <ul className="space-y-3">
+        {items.map((item, i) => (
+          <li key={i} className="bg-slate-800/60 rounded-xl p-5">
+            <h3 className="text-white font-medium mb-1">{item.title}</h3>
+            <p className="text-slate-400 leading-relaxed">{item.detail}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
 
 export default function ProjectDetail() {
   const { slug } = useParams()
@@ -60,6 +79,10 @@ export default function ProjectDetail() {
     return `${months[d.getMonth()]} ${d.getFullYear()}`
   }
 
+  const notes = projectNotes[project.slug] || {}
+  const mistakes = notes.mistakes || []
+  const learned = notes.learned || []
+
   return (
     <div className="pt-32 pb-16">
       <Link to="/#projects" className="inline-flex items-center gap-1 text-sm text-slate-400 hover:text-amber-300 mb-6 transition-colors">
@@ -86,7 +109,17 @@ export default function ProjectDetail() {
           </p>
         )}
 
-        <div className="flex flex-wrap gap-4 mb-8">
+        <div className="flex flex-wrap gap-4 mb-2">
+          {notes.boardUrl && (
+            <a
+              href={notes.boardUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-neutral-900 font-medium rounded-lg transition-colors"
+            >
+              <LayoutDashboard size={18} /> Open the visualization board
+            </a>
+          )}
           {project.github_url && (
             <a
               href={project.github_url}
@@ -97,17 +130,21 @@ export default function ProjectDetail() {
               <Github size={18} /> View on GitHub
             </a>
           )}
-          {project.live_url && (
+          {project.live_url && project.live_url !== notes.boardUrl && (
             <a
               href={project.live_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-amber-500 hover:bg-amber-400 text-neutral-900 rounded-lg transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2 bg-slate-800 hover:bg-slate-700 text-white rounded-lg transition-colors"
             >
               <ExternalLink size={18} /> Live Demo
             </a>
           )}
         </div>
+        {notes.boardUrl && notes.boardNote && (
+          <p className="text-sm text-slate-500 mb-8 max-w-prose">{notes.boardNote}</p>
+        )}
+        {!(notes.boardUrl && notes.boardNote) && <div className="mb-6" />}
 
         <div className="mb-8">
           <Gallery
@@ -135,6 +172,13 @@ export default function ProjectDetail() {
             <h2 className="text-xl font-semibold text-white mb-3">About this project</h2>
             <p className="text-slate-400 leading-relaxed">{project.long_description}</p>
           </div>
+        )}
+
+        {mistakes.length > 0 && (
+          <NoteList icon={AlertTriangle} heading="Mistakes I made" items={mistakes} />
+        )}
+        {learned.length > 0 && (
+          <NoteList icon={Lightbulb} heading="What I learned" items={learned} />
         )}
       </div>
 

@@ -7,11 +7,24 @@ from portfolio.models import (
 def seed_projects():
     projects = [
         {
-            'title': 'Physics-Informed Gearbox Fault Diagnosis & Digital Twin',
+            'title': 'Physics-Inspired Gearbox Fault Diagnosis & Digital Twin',
             'slug': 'pinn-gearbox-digital-twin',
-            'description': 'Physics-informed neural network for gearbox fault diagnosis with a real-time digital twin dashboard (MSc thesis research).',
-            'long_description': 'Designed a physics-informed neural network (PINN) achieving 99.26% accuracy and 0.99 ROC-AUC on simulated gearbox vibration data, using an 18-dimensional physics-informed feature set. Built a real-time digital twin dashboard using Flask, JavaScript, and WebSockets integrated with a Unity 3D simulation for live fault visualization. Co-authoring findings for submission to IOP Measurement Science and Technology.',
-            'technologies': ['Python', 'TensorFlow', 'Physics-Informed Neural Networks', 'Flask', 'JavaScript', 'WebSockets', 'Unity 3D'],
+            'description': 'A physics-inspired CNN for gearbox fault diagnosis, compared against seven classical models and two autoencoders, with a software digital-twin dashboard that replays recorded vibration data (MSc thesis research).',
+            'long_description': (
+                'Built on the public SpectraQuest Gearbox Fault Diagnosis Dataset (20 recordings, four vibration channels, ten load levels). '
+                'Recordings were cut into 483 windows of 4,096 samples and evaluated with five-fold stratified group cross-validation, '
+                'so no recording appears in both training and test sets. '
+                'The PI-SCNN is a supervised CNN that reads raw four-channel windows and adds reconstruction, spectral-consistency and '
+                'reference-frequency-band losses. These are signal-domain regularizers, not validated gearbox equations. '
+                'It classified all 20 recordings correctly (recording-level accuracy and ROC-AUC of 1.00), but seven classical classifiers did too, '
+                'and a model trained with classification loss alone matched it, so the results show feasibility on this benchmark, not superiority. '
+                'A physics-inspired autoencoder failed to train and is reported as a negative result. '
+                'The PI-SCNN runs inside a software digital-twin prototype: recorded windows are replayed from Unity 3D to a Flask API over HTTP, '
+                'and a dashboard shows the replayed signals and the predicted condition. '
+                'The prototype does not simulate the gearbox or use live sensors. '
+                'The findings are written up as a manuscript that is currently under revision.'
+            ),
+            'technologies': ['Python', 'TensorFlow', 'scikit-learn', 'Flask', 'JavaScript', 'Unity 3D', 'Digital Twin'],
             'live_url': '',
             'featured': True,
             'approved': True,
